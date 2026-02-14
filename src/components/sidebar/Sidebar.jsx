@@ -1,8 +1,10 @@
-import { MdAdd } from 'react-icons/md';
+import { useState } from 'react';
+import { MdAdd, MdDelete } from 'react-icons/md';
 
-const Sidebar = ({ activeSection, setActiveSection, categories, onAddCategory }) => {
+const Sidebar = ({ activeSection, setActiveSection, categories, onAddCategory, onDeleteCategory, todos }) => {
+    const [hoveredCategory, setHoveredCategory] = useState(null);
     return (
-        <div className="w-64 bg-gray-100 h-full p-4 overflow-auto">
+        <div className="w-72 h-full p-4 overflow-auto">
             <div className="space-y-2">
                 <button
                     onClick={() => setActiveSection('all')}
@@ -50,15 +52,40 @@ const Sidebar = ({ activeSection, setActiveSection, categories, onAddCategory })
                 </button>
                 <hr className="my-4" />
                 <div className="font-semibold mb-2">Categories</div>
-                {categories.map(cat => (
-                    <button
-                        key={cat}
-                        onClick={() => setActiveSection(`category-${cat}`)}
-                        className={`w-full text-left p-2 rounded ${activeSection === `category-${cat}` ? 'bg-blue-500 text-white' : 'hover:bg-gray-200'}`}
-                    >
-                        {cat}
-                    </button>
-                ))}
+                {categories.map(cat => {
+                    const categoryCount = todos.filter(todo => todo.category === cat).length;
+                    return (
+                        <div
+                            key={cat}
+                            className="relative"
+                        >
+                            <button
+                                onClick={() => setActiveSection(`category-${cat}`)}
+                                onMouseEnter={() => setHoveredCategory(cat)}
+                                onMouseLeave={() => setHoveredCategory(null)}
+                                className={`w-full text-left p-2 rounded flex justify-between items-center ${activeSection === `category-${cat}` ? 'bg-blue-500 text-white' : hoveredCategory === cat ? 'bg-gray-200' : 'hover:bg-gray-200'}`}
+                            >
+                                <span>{cat}</span>
+                                <div className="flex items-center gap-2">
+                                    {hoveredCategory !== cat && (
+                                        <span className="text-sm">{categoryCount}</span>
+                                    )}
+                                    {hoveredCategory === cat && (
+                                        <button
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                onDeleteCategory(cat);
+                                            }}
+                                            className="text-red-500 border border-red-500 hover:bg-red-500 hover:text-white p-1 rounded transition-colors"
+                                        >
+                                            <MdDelete />
+                                        </button>
+                                    )}
+                                </div>
+                            </button>
+                        </div>
+                    );
+                })}
                 <button
                     onClick={onAddCategory}
                     className="w-full text-left p-2 rounded bg-green-500 text-white hover:bg-green-600 flex items-center gap-2"
