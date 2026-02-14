@@ -77,6 +77,19 @@ function App() {
         }
     };
 
+    const deleteCategory = (name) => {
+        const categoryTodos = todos.filter(todo => todo.category === name);
+        if (categoryTodos.length > 0) {
+            const confirmed = window.confirm(`This category has ${categoryTodos.length} task(s). Deleting it will also delete all associated tasks. Continue?`);
+            if (!confirmed) return;
+            setTodos(todos.filter(todo => todo.category !== name));
+        }
+        setCategories(categories.filter(cat => cat !== name));
+        if (activeSection === `category-${name}`) {
+            setActiveSection('all');
+        }
+    };
+
     const getFilteredTodos = () => {
         let filtered = todos;
 
@@ -116,8 +129,10 @@ function App() {
                     setActiveSection={setActiveSection}
                     categories={categories}
                     onAddCategory={() => setIsCategoryModalOpen(true)}
+                    onDeleteCategory={deleteCategory}
+                    todos={todos}
                 />
-                <div className="flex-1 p-6 overflow-auto bg-gray-50">
+                <div className="flex-1 p-6 overflow-auto bg-gray-200 m-2 rounded-xl">
                     <TodoList
                         todos={getFilteredTodos()}
                         onToggle={toggleTodo}
