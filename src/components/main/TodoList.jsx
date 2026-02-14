@@ -3,9 +3,9 @@ import { MdDelete, MdEdit, MdStar, MdStarBorder } from 'react-icons/md';
 
 const TodoList = ({ todos, onToggle, onDelete, onEdit, onToggleStar }) => {
     const [hoveredId, setHoveredId] = useState(null);
-    
+
     const getPriorityBorder = (priority) => {
-        switch(priority) {
+        switch (priority) {
             case 'high': return 'border-l-4 border-red-500';
             case 'medium': return 'border-l-4 border-yellow-500';
             case 'low': return 'border-l-4 border-green-500';
@@ -27,7 +27,7 @@ const TodoList = ({ todos, onToggle, onDelete, onEdit, onToggleStar }) => {
                     >
                         <button
                             onClick={() => onToggleStar(todo.id)}
-                            className="text-yellow-500 text-xl"
+                            className="text-yellow-500 text-2xl"
                         >
                             {todo.starred ? <MdStar /> : <MdStarBorder />}
                         </button>
