@@ -38,7 +38,7 @@ A modern, feature-rich todo application built with React and Tailwind CSS. Keep 
 
 1. Clone the repository
 ```bash
-git clone <repository-url>
+git clone https://github.com/Ashutosh-biotech/todo-app.git
 cd todo-app
 ```
 
